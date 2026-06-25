@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zymur Quisado | Portfolio</title>
+
+<link rel="icon" type="image/png" href="logo.png">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --primary:#2563eb;
+    --secondary:#7c3aed;
+    --accent:#ec4899;
+    --green:#22c55e;
+    --orange:#f59e0b;
+    --dark:#0f172a;
+    --light:#f8fafc;
+    --text:#1e293b;
+    --white:#ffffff;
+}
+
+body{
+    font-family:'Outfit',sans-serif;
+    background:linear-gradient(to bottom right,#f8fbff,#eef4ff,#ffffff);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(var(--primary),var(--secondary));
+    border-radius:10px;
+}
+
+/* BACKGROUND */
+.bg-gradient{
+    position:fixed;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    filter:blur(100px);
+    z-index:-1;
+    opacity:0.25;
+}
+
+.bg1{
+    background:#60a5fa;
+    top:-200px;
+    left:-150px;
+}
+
+.bg2{
+    background:#c084fc;
+    right:-150px;
+    top:200px;
+}
+
+.bg3{
+    background:#f472b6;
+    bottom:-200px;
+    left:40%;
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    z-index:999;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.7);
+    border-bottom:1px solid rgba(255,255,255,0.4);
+}
+
+.logo{
+    font-size:2rem;
+    font-weight:800;
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--text);
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:var(--primary);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 3000;
+}
+
+.hamburger span {
+    width: 30px;
+    height: 3px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #2563eb, #7c3aed, #ec4899);
+    transition: 0.35s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    padding:150px 8% 80px;
+    gap:50px;
+}
+
+.hero-text h1{
+    font-size:5rem;
+    line-height:1;
+    margin:20px 0;
+    font-weight:800;
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text h2{
+    color:var(--primary);
+    margin-bottom:20px;
+    font-size:1.3rem;
+}
+
+.hero-text p{
+    line-height:1.9;
+    margin-bottom:30px;
+    font-size:1.05rem;
+    color:#475569;
+}
+
+.tag{
+    background:white;
+    padding:12px 20px;
+    border-radius:50px;
+    display:inline-block;
+    font-weight:600;
+    color:var(--primary);
+    box-shadow:0 10px 30px rgba(37,99,235,0.1);
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.btn{
+    padding:15px 30px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.primary-btn{
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    color:white;
+}
+
+.secondary-btn{
+    border:2px solid #dbeafe;
+    color:var(--text);
+    background:white;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+
+.social-icons{
+    display:flex;
+    gap:15px;
+}
+
+.social-icons a{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-decoration:none;
+    color:white;
+    font-size:1.2rem;
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    box-shadow:0 10px 25px rgba(37,99,235,0.2);
+}
+
+.hero-image{
+    position:relative;
+    display:flex;
+    justify-content:center;
+}
+
+.hero-image img{
+    width:100%;
+    max-width:420px;
+    border-radius:50px;
+    box-shadow:0 30px 60px rgba(37,99,235,0.2);
+    border:8px solid rgba(255,255,255,0.6);
+}
+
+/* SECTION */
+.section{
+    padding:100px 8%;
+}
+
+.section-title{
+    margin-bottom:60px;
+}
+
+.section-title span{
+    color:var(--secondary);
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+.section-title h2{
+    font-size:3rem;
+    margin-top:10px;
+}
+
+/* CARDS */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.4);
+    padding:35px;
+    border-radius:30px;
+    transition:0.4s;
+    box-shadow:0 15px 40px rgba(0,0,0,0.05);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+  background:linear-gradient(
+          135deg,
+          #93c5fd,
+          #60a5fa,
+          #a5b4fc,
+          #c4b5fd
+      );
+      color:white;
+      transform:translateY(-10px) scale(1.03);
+      box-shadow:0 20px 40px rgba(96,165,250,0.35);
+}
+
+.card i{
+    font-size:2rem;
+    margin-bottom:20px;
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+/* COUNTER */
+.counter-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    padding:0 8% 80px;
+}
+
+.counter-card{
+    text-decoration: none;
+    background:white;
+    padding:35px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.counter-card h2{
+    font-size:3rem;
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* HOVER EFFECT */
+.counter-card:hover{
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(96,165,250,0.25);
+    background: linear-gradient(
+        135deg,
+        #93c5fd,
+        #60a5fa,
+        #a5b4fc,
+        #c4b5fd
+    );
+    color: white;
+}
+
+/* FIX TEXT COLOR ON HOVER */
+.counter-card:hover h2,
+.counter-card:hover p{
+    color: white;
+    -webkit-text-fill-color: white;
+}
+
+ /* SKILLS SECTION */
+.skill-card{
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    padding:30px;
+    border-radius:25px;
+    transition:0.3s ease;
+}
+
+/* ICON SIZE FIX */
+.skill-card img{
+    width:40px;
+    height:40px;
+    object-fit:contain;
+    margin-bottom:8px;
+    transition:0.3s ease;
+}
+
+/* LABEL */
+.skill-card span{
+    display:block;
+    font-weight:600;
+    font-size:0.95rem;
+    color:#334155;
+}
+
+/* HOVER EFFECT */
+.skill-card:hover img{
+    transform:scale(1.15);
+    filter:drop-shadow(0 6px 12px rgba(37,99,235,0.25));
+}
+
+.skill-card:hover{
+    transform:translateY(-8px);
+}
+
+/* EDUCATION */
+.edu-card{
+    text-decoration: none;
+    color: #000000;
+    overflow:hidden;
+    padding:0;
+}
+
+.edu-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.edu-content {
+    position: relative;
+    padding: 25px;
+}
+
+/* LEADERSHIP */
+.leadership-grid .card:nth-child(1){
+    background:linear-gradient(to right,#2563eb,#3b82f6);
+    color:white;
+}
+
+.leadership-grid .card:nth-child(2){
+    background:linear-gradient(to right,#7c3aed,#a855f7);
+    color:white;
+}
+
+.leadership-grid .card:nth-child(3){
+    background:linear-gradient(to right,#ec4899,#fb7185);
+    color:white;
+}
+
+.leadership-grid .card:nth-child(4){
+    background:linear-gradient(to right,#f59e0b,#fbbf24);
+    color:white;
+}
+
+.leadership-grid .card:nth-child(5){
+    background:linear-gradient(to right,#10b981,#34d399);
+    color:white;
+}
+
+.leadership-grid .card:nth-child(6){
+    background:linear-gradient(to right,#ef4444,#f87171);
+    color:white;
+}
+
+.leadership-grid .card i{
+    -webkit-text-fill-color:white;
+}
+
+/* CONTACT */
+.contact-card{
+    text-decoration: none;
+    text-align:center;
+    color: black;
+}
+
+/* FOOTER */
+footer{
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    color:white;
+    text-align:center;
+    padding:30px;
+    margin-top:80px;
+}
+
+#recommendations textarea:focus,
+#recommendations input:focus{
+    outline:none;
+    border:1px solid #2563eb;
+    box-shadow:
+        0 0 0 4px rgba(37, 99, 235, 0.12),
+        0 8px 25px rgba(37, 99, 235, 0.18);
+    transform: scale(1.01);
+    transition: all 0.25s ease;
+}
+
+.rec-card{
+    background:rgba(255,255,255,0.8);
+    backdrop-filter:blur(12px);
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+/* gradient side accent */
+.rec-card::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:5px;
+    height:100%;
+    background:linear-gradient(to bottom,#2563eb,#7c3aed,#ec4899);
+}
+
+.rec-card:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 20px 40px rgba(37,99,235,0.15);
+}
+
+/* name style */
+.rec-name{
+    font-weight:700;
+    color:#2563eb;
+    margin-bottom:8px;
+    font-size:1.1rem;
+}
+
+/* quote style */
+.rec-message{
+    color:#475569;
+    line-height:1.6;
+    position:relative;
+    padding-left:20px;
+}
+
+/* quote icon */
+.rec-message::before{
+    content:"“";
+    font-size:2rem;
+    position:absolute;
+    left:0;
+    top:-10px;
+    color:#c7d2fe;
+}
+
+/* MOBILE */
+@media(max-width:992px){
+
+    .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .hero-buttons,
+    .social-icons{
+        justify-content:center;
+    }
+
+    .hero-text h1{
+        font-size:3.5rem;
+    }
+}
+
+@media(max-width:768px){
+
+ .hamburger {
+        display: flex;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 70vh; /* only top 2/3 */
+
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start; /* LEFT ALIGN */
+
+        padding: 60px 40px;
+
+        background: #ffffff;
+        overflow: hidden;
+
+        z-index: 2000;
+    }
+
+    /* SOFT GLOW BACKGROUND LAYER */
+    .nav-links::before {
+        content: "";
+        position: absolute;
+        top: -100px;
+        left: -100px;
+        width: 300px;
+        height: 300px;
+
+        background: radial-gradient(
+            circle,
+            rgba(37,99,235,0.25),
+            rgba(124,58,237,0.2),
+            transparent 70%
+        );
+
+        filter: blur(40px);
+    }
+
+    .nav-links::after {
+        content: "";
+        position: absolute;
+        bottom: -120px;
+        right: -120px;
+        width: 300px;
+        height: 300px;
+
+        background: radial-gradient(
+            circle,
+            rgba(236,72,153,0.25),
+            rgba(99,102,241,0.2),
+            transparent 70%
+        );
+
+        filter: blur(50px);
+    }
+
+    .nav-links.active {
+        display: flex;
+        animation: dropIn 0.35s ease;
+    }
+
+    @keyframes dropIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .nav-links li {
+        margin: 12px 0;
+        z-index: 2;
+    }
+
+    .nav-links a {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #0f172a;
+        text-decoration: none;
+        transition: 0.3s;
+        letter-spacing: 0.5px;
+    }
+
+    .nav-links a:hover {
+        color: #2563eb;
+        transform: translateX(8px);
+    }
+    
+    .hero{
+        padding-top:130px;
+    }
+
+    .hero-text h1{
+        font-size:2.8rem;
+    }
+
+    .section-title h2{
+        font-size:2.2rem;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+
+    .btn{
+        width:100%;
+        text-align:center;
+    }
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-gradient bg1"></div>
+<div class="bg-gradient bg2"></div>
+<div class="bg-gradient bg3"></div>
+
+<nav class="navbar">
+    <div class="logo">ZQ.</div>
+
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-text" data-aos="fade-right">
+
+        <span class="tag">💻 IT STUDENT</span>
+
+        <h1>Zymur C.<br>Quisado</h1>
+
+        <h2>Aspiring Full Stack Developer • Leader • Honor Student</h2>
+
+        <p>
+            I am an IT Student passionate about building innovative systems and modern web applications.
+            Consistent honor student with international academic and cultural exchange experience at HUTECH Vietnam.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#contact" class="btn primary-btn">Contact Me</a>
+            <a href="#skills" class="btn secondary-btn">View Skills</a>
+        </div>
+
+       <div class="social-icons">
+            <a href="https://www.facebook.com/zymur.quisado.9" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/zymurjade_/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=quisadozymur@gmail.com" target="_blank">
+            <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-image" data-aos="fade-left">
+      <img src="Profile.png" alt="Zymur Quisado">
+    </div>
+
+</section>
+
+<!-- COUNTERS -->
+<section class="counter-grid">
+
+    <a href="#skills" class="counter-card">
+        <h2>10+</h2>
+        <p>Technologies</p>
+    </a>
+
+    <a href="#projects" class="counter-card">
+        <h2>7+</h2>
+        <p>Projects</p>
+    </a>
+
+    <a href="#leadership" class="counter-card">
+        <h2>5+</h2>
+        <p>Leadership Roles</p>
+    </a>
+
+    <a href="#certificates" class="counter-card">
+        <h2>20+</h2>
+        <p>Certificates</p>
+    </a>
+
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+
+    <div class="section-title">
+        <span>ABOUT ME</span>
+        <h2>What I Do</h2>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <i class="fas fa-code"></i>
+            <h3>Full Stack Development</h3>
+            <p>Experienced in Laravel, Flutter, MySQL, PHP, JavaScript, Tailwind CSS, HTML, CSS, and Node.js.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-users"></i>
+            <h3>Project Leadership</h3>
+            <p>Frequently serves as project manager and leader in collaborative academic and software projects.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-earth-asia"></i>
+            <h3>International Experience</h3>
+            <p>Participated in a short academic and cultural exchange at HUTECH Vietnam.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+
+    <div class="section-title">
+        <span>TECH STACK</span>
+        <h2>Skills & Technologies</h2>
+    </div>
+
+    <div class="grid">
+      <div class="card skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" 
+              alt="Laravel"
+              class="skill-icon">
+          <span>Laravel</span>
+      </div>
+
+      <div class="card skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" 
+              alt="Flutter"
+              class="skill-icon">
+          <span>Flutter</span>
+      </div>
+
+      <div class="card skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" 
+              alt="JavaScript"
+              class="skill-icon">
+          <span>JavaScript</span>
+      </div>
+
+      <div class="card skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" 
+              alt="PHP"
+              class="skill-icon">
+          <span>PHP</span>
+      </div>
+
+      <div class="card skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" 
+              alt="MySQL"
+              class="skill-icon">
+          <span>MySQL</span>
+      </div>
+
+      <div class="card skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" 
+              alt="Node.js"
+              class="skill-icon">
+          <span>Node.js</span>
+      </div>
+
+      <div class="card skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" 
+              alt="HTML5"
+              class="skill-icon">
+          <span>HTML5</span>
+      </div>
+
+      <div class="card skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" 
+              alt="CSS3"
+              class="skill-icon">
+          <span>CSS3</span>
+      </div>
+
+      <div class="card skill-card">
+          <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" 
+              alt="Tailwind CSS"
+              class="skill-icon">
+          <span>Tailwind CSS</span>
+      </div>
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+
+    <div class="section-title">
+        <span>WORK & PROJECTS</span>
+        <h2>My Projects</h2>
+    </div>
+
+    <div class="grid">
+
+        <a href="https://bananaworks.infinityfree.me/home/main.php" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782276859/Untitled_design_1_q7k3av.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>BananaWorks</h3>
+                <p>2026</p>
+            </div>
+
+        </a>
+
+        <a href="pharmacypos.infinityfree.me" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782360325/Untitled_design_5_jb302e.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Pharmacy POS</h3>
+                <p>2025</p>
+            </div>
+
+        </a>
+
+        <a href="https://tindatrack-9tu0955.public.builtwithrocket.new/" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782277206/Untitled_design_2_c1s9gv.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>TindaTrack</h3>
+                <p>2026</p>
+            </div>
+
+        </a>
+
+        <a href="https://drive.google.com/file/d/1UARnVs506z101TJVEJv6VlHZey_aJx7F/view?usp=sharing" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782277206/Untitled_design_2_c1s9gv.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>TindaTrack App</h3>
+                <p>2026</p>
+            </div>
+
+        </a>
+
+        <a href="https://cocobuild-qct7916.public.builtwithrocket.new/" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782277401/Untitled_design_3_muu5zj.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>CoCoBuild</h3>
+                <p>2026</p>
+            </div>
+
+        </a>
+
+        <a href="https://drive.google.com/drive/folders/1JvndK0XUYF1husQyZ2A9j_YWaPp4ki-2?usp=sharing" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782278222/Untitled_design_4_kgvqd4.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Southern Leyte Bisaja Dictionary</h3>
+                <p>2025</p>
+            </div>
+
+        </a>
+
+        <a href="https://soymphunofficial.wixsite.com/soymphunofficial" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782361142/Untitled_design_6_tifadj.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Salvacion Oppus Yñiguez Memorial Provincial Hospital</h3>
+                <p>2025</p>
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- CERTIFICATES -->
+<section class="section" id="certificates">
+
+    <div class="section-title">
+        <span>ACHIEVEMENTS</span>
+        <h2>Certificates</h2>
+    </div>
+
+    <div class="grid">
+
+        <a href="https://drive.google.com/file/d/15jpWwHtZ-y6K8AcYwqbkJXik0O-mWXHr/view?usp=sharing" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782149408/IMG_6575_kwqbhm.jpg?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Academic & Cultural Exchange Programme</h3>
+                <p>May 15, 2026</p>
+            </div>
+
+        </a>
+
+        <a href="https://drive.google.com/file/d/1QAOXd2mErCf2ry3tco4IsP50CSUF5jbp/view?usp=sharing" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782194198/IMG_6572_vs6nss.jpg?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>1st Place HUTECH - SLSU Innovation Showcase: Start-up Arenal (HUTECH)</h3>
+                <p>May 13, 2026</p>
+            </div>
+
+        </a>
+
+        
+        <a href="https://drive.google.com/file/d/1Uo4AwirOJTYkAEJe3aI-9lGDm4OFPXOV/view?usp=sharing" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782194374/IMG_6566_o1xbpp.jpg?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>1st Place HUTECH - SLSU Innovation Showcase: Start-up Arenal (SLSU)</h3>
+                <p>May 13, 2026</p>
+            </div>
+
+        </a>
+
+        <a href="https://drive.google.com/file/d/1xAp9iV79b9i4G4pu38KMrknljUVZw1ye/view?usp=sharing" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782194693/IMG_6574_vbrh9w.jpg?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Paticipation in the Academic Exchange & Cultural Immersion Program at HUTECH, Vietnam</h3>
+                <p>May 11 - 18, 2026</p>
+            </div>
+
+        </a>
+
+        <a href="https://drive.google.com/file/d/10yLpJ21rnDwYMQ8Xn-r5Hi1K7PxhPpwZ/view?usp=sharing" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782194840/IMG_6571_tc4itv.jpg?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Senator of the Supreme Student Council</h3>
+                <p>2024 - 2025</p>
+            </div>
+
+        </a>
+
+        <a href="https://drive.google.com/file/d/17_8y0Gtw2lyN-a0xXVIatnSQMqe-MgSe/view?usp=sharing" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782195125/IMG_6567_vdzmuc.jpg?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Graduated Senior Highschool with High Honor</h3>
+                <p>2010 - 2016</p>
+            </div>
+
+        </a>
+
+        <a href="https://coursera.org/verify/IB5H440OR2O7" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782190071/Screenshot_2026-06-23_124733_odghs6.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Introduction to Data Analytics</h3>
+                <p>2026</p>
+            </div>
+
+        </a>
+
+        <a href="https://coursera.org/verify/6DFO52G54SL4" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782190477/Screenshot_2026-06-23_125342_owfeqi.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Foundations of Digital Marketing and E-commerce</h3>
+                <p>2026</p>
+            </div>
+
+        </a>
+
+        <a href="https://coursera.org/verify/O6K17UYVGIUM" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782190659/Screenshot_2026-06-23_125711_xfngrg.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Analysis for Business Systems</h3>
+                <p>2026</p>
+            </div>
+
+        </a>
+
+        <a href="https://coursera.org/verify/4S3QQNOAKFRP" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782190913/Screenshot_2026-06-23_130003_kbpgrz.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Guided Website Development Project</h3>
+                <p>2026</p>
+            </div>
+
+        </a>
+
+        <a href="http://coursera.org/verify/0076KYDMKOYN" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782191234/Screenshot_2026-06-23_130612_svf2cf.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Introduction to Web Development with HTML, CSS, JavaScript</h3>
+                <p>2026</p>
+            </div>
+
+        </a>
+
+        <a href="https://coursera.org/verify/specialization/57K7SW7UIPCS" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782192788/Screenshot_2026-06-23_133053_uuqrph.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Google AI Essential</h3>
+                <p>2026</p>
+            </div>
+
+        </a>
+
+        <a href="https://coursera.org/verify/H1ZT4E0X7PTF" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782191426/Screenshot_2026-06-23_130957_xpck3v.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Introduction to AI</h3>
+                <p>2010 - 2016</p>
+            </div>
+
+        </a>
+
+        <a href="https://coursera.org/verify/YMBRPRGSK3IE" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782192938/Screenshot_2026-06-23_133519_kcvm25.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Maximize Productivity With AI Toolsl</h3>
+                <p>2026</p>
+            </div>
+
+        </a>
+
+        <a href="https://coursera.org/verify/276L92KJMKG3" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782192473/Screenshot_2026-06-23_132725_zshdad.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Discover the Art of Prompting</h3>
+                <p>2026</p>
+            </div>
+
+        </a>
+
+        <a href="https://coursera.org/verify/V253GK0C5LHI" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782193202/Screenshot_2026-06-23_133945_gsfocw.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Computing, Ethics, and Society Foundations</h3>
+                <p>2026</p>
+            </div>
+
+        </a>
+
+        <a href="http://coursera.org/verify/ZC0JHXMUBDYP" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782193566/Screenshot_2026-06-23_134450_dkz9en.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Ethical Hacking Essentials (EHE)</h3>
+                <p>2026</p>
+            </div>
+
+        </a>
+
+        <a href="https://coursera.org/verify/2REFN1I4Z6MC" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782193681/Screenshot_2026-06-23_134659_a2xvcf.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>The Arduino Platform and C Programming</h3>
+                <p>2026</p>
+            </div>
+
+        </a>
+
+        <a href="http://coursera.org/verify/HEUJ8FBY1R3F" target="_blank" class="card edu-card">
+
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782193681/Screenshot_2026-06-23_134659_a2xvcf.png?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="edu-content">
+                <h3>Interfacing with the Arduino</h3>
+                <p>2010 - 2016</p>
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+
+    <div class="section-title">
+        <span>ACADEMIC JOURNEY</span>
+        <h2>Educational Background</h2>
+    </div>
+
+    <div class="grid">
+
+        <div class="card edu-card">
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/v1782151898/image_939dfeed_zhmwza.png?q=80&w=1200&auto=format&fit=crop">
+            <div class="edu-content">
+                <h3>Canlupao Elementary School</h3>
+                <p>2010 - 2016</p>
+            </div>
+        </div>
+
+        <div class="card edu-card">
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/q_auto/f_auto/v1779892763/EFCS_v277a4.png" alt="Easter Faith Christian School">
+            <div class="edu-content">
+                <h3>Easter Faith Christian School</h3>
+                <p>2016 - 2017</p>
+            </div>
+        </div>
+
+        <div class="card edu-card">
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/q_auto/f_auto/v1779892729/SNA_qnrimc.png" alt="Santo Niño Academy">
+            <div class="edu-content">
+                <h3>Santo Niño Academy</h3>
+                <p>2017 - 2023</p>
+            </div>
+        </div>
+
+        <div class="card edu-card">
+            <img src="https://res.cloudinary.com/dhdzmnocf/image/upload/q_auto/f_auto/v1779892766/SLSU_tvum4q.png" alt="SLSU">
+            <div class="edu-content">
+                <h3>Southern Leyte State University</h3>
+                <p>2023 - Present</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LEADERSHIP -->
+<section class="section" id="leadership">
+
+    <div class="section-title">
+        <span>ACHIEVEMENTS</span>
+        <h2>Leadership & Recognition</h2>
+    </div>
+
+    <div class="grid leadership-grid">
+
+        <div class="card">
+            <i class="fas fa-users"></i>
+            <h3>Vice President</h3>
+            <p>Computer Society VP • AY 2023-2024</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-building-columns"></i>
+            <h3>SSC Senator</h3>
+            <p>Supreme Student Council • AY 2024-2025</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-award"></i>
+            <h3>Honor Student</h3>
+            <p>Consistent academic achiever throughout studies.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-users"></i>
+            <h3>SHS Protocol Officer</h3>
+            <p>Supreme Student Government • 2022-2023</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-users"></i>
+            <h3>Class President</h3>
+            <p>Grde 12 - Bonifacio • 2022-2023</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-certificate"></i>
+            <h3>Coursera Certificates</h3>
+            <p>Various IT-related certifications • 2025-2026</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+
+    <div class="section-title">
+        <span>GET IN TOUCH</span>
+        <h2>Contact Me</h2>
+    </div>
+
+    <div class="grid">
+
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=quisadozymur@gmail.com" target="_blank" class="card contact-card">
+        <i class="fas fa-envelope"></i>
+        <h3>Email</h3>
+        <p>quisadozymur@gmail.com</p>
+    </a>
+
+    <a href="tel:09461996726" class="card contact-card">
+        <i class="fas fa-phone"></i>
+        <h3>Phone</h3>
+        <p>09461996726</p>
+    </a>
+
+    <a href="https://www.facebook.com/zymur.quisado.9" target="_blank" class="card contact-card">
+        <i class="fab fa-facebook"></i>
+        <h3>Facebook</h3>
+        <p>Zymur Quisado</p>
+    </a>
+
+    <a href="https://www.instagram.com/zymurjade_" target="_blank" class="card contact-card">
+        <i class="fab fa-instagram"></i>
+        <h3>Instagram</h3>
+        <p>@zymurjade_</p>
+    </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Zymur C. Quisado • Portfolio Website
+</footer>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+AOS.init({
+    duration:1000,
+    once:true
+});
+
+const defaultRecs = [
+    { name: "Maria Santos", message: "Very talented developer! Your portfolio looks clean and professional." },
+    { name: "John Reyes", message: "Impressive skills in full-stack development. Keep it up!" },
+    { name: "Anna Lim", message: "Great leadership experience and strong technical background." }
+];
+
+function loadRecommendations(){
+    let list = JSON.parse(localStorage.getItem("recs"));
+
+    if(!list){
+        list = defaultRecs;
+        localStorage.setItem("recs", JSON.stringify(list));
+    }
+
+    let container = document.getElementById("recommendationList");
+    container.innerHTML = "";
+
+    list.forEach(rec => {
+        container.innerHTML += `
+            <div class="rec-card">
+                <div class="rec-name">${rec.name}</div>
+                <p>${rec.message}</p>
+            </div>
+        `;
+    });
+}
+
+function addRecommendation(){
+    let name = document.getElementById("recName").value;
+    let message = document.getElementById("recMessage").value;
+
+    if(name.trim() === "" || message.trim() === "") return;
+
+    let list = JSON.parse(localStorage.getItem("recs")) || defaultRecs;
+
+    list.unshift({ name, message });
+
+    localStorage.setItem("recs", JSON.stringify(list));
+
+    document.getElementById("recName").value = "";
+    document.getElementById("recMessage").value = "";
+
+    loadRecommendations();
+}
+
+loadRecommendations();
+</script>
+
+<script>
+const hamburger = document.getElementById("hamburger");
+const navLinks = document.getElementById("navLinks");
+const links = document.querySelectorAll(".nav-links a");
+
+hamburger.addEventListener("click", () => {
+    hamburger.classList.toggle("active");
+    navLinks.classList.toggle("active");
+});
+
+// CLOSE MENU WHEN A LINK IS CLICKED
+links.forEach(link => {
+    link.addEventListener("click", () => {
+        hamburger.classList.remove("active");
+        navLinks.classList.remove("active");
+    });
+});
+</script>
+
+</body>
+</html>
